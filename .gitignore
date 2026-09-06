@@ -1,0 +1,7 @@
+banned_users.txt
+*.lock
+*.tx
+*.log
+__pycache__/
+*.pyc
+.env
