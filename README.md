@@ -42,3 +42,11 @@ python3 crossbanner.py
 ## License
 
 MIT
+
+
+---
+
+## Contact
+
+- Email: quatricsoftware@gmail.com
+- Discord: https://discord.gg/GDsUqK498S
