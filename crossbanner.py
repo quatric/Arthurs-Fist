@@ -203,7 +203,7 @@ async def ban_cmd(interaction: discord.Interaction, user: discord.User, reason: 
         ids = load_banlist()
         ids.add(uid)
         save_banlist(ids)
-    embed, file = gif_embed("ban", f"<@{uid}> has been banned from {sum(ok)}/{len(gs)} servers.")
+    embed, file = gif_embed("ban", f"<@{uid}> has been banned.")
     await interaction.followup.send(embed=embed, file=file)
 
 
@@ -225,7 +225,7 @@ async def unban_cmd(interaction: discord.Interaction, user: discord.User):
         ids = load_banlist()
         ids.discard(uid)
         save_banlist(ids)
-    embed, file = gif_embed("unban", f"<@{uid}> has been unbanned from {sum(ok)}/{len(gs)} servers.")
+    embed, file = gif_embed("unban", f"<@{uid}> has been unbanned.")
     await interaction.followup.send(embed=embed, file=file)
 
 
