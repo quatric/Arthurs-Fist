@@ -1,0 +1,14 @@
+[Unit]
+Description=Arthur's Fist crossbanner bot
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+WorkingDirectory=/opt/aaa
+ExecStart=/usr/bin/python3 /opt/aaa/crossbanner.py
+Environment=PYTHONUNBUFFERED=1
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target

@@ -1,4 +1,5 @@
 banned_users.txt
+ban_reasons.json
 *.lock
 *.tx
 *.log
