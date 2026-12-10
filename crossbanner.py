@@ -42,7 +42,7 @@ load_dotenv()
 TOKEN = os.environ.get("DISCORD_TOKEN", "")
 SERVER_IDS = [int(x) for x in id_list("SERVER_IDS")]
 EXCLUDE_IDS = set(id_list("EXCLUDE_IDS"))  # never banned by the bot
-OWNER_IDS = {int(x) for x in id_list("OWNER_IDS")}  # may read ban reasons
+OWNER_IDS = {int(x) for x in id_list("OWNER_IDS")}  # may use /ban and /unban regardless of role
 
 if not TOKEN:
     sys.exit("Error: DISCORD_TOKEN is not set.")
@@ -227,23 +227,6 @@ async def unban_cmd(interaction: discord.Interaction, user: discord.User):
         save_banlist(ids)
     embed, file = gif_embed("unban", f"<@{uid}> has been unbanned.")
     await interaction.followup.send(embed=embed, file=file)
-
-
-@tree.command(name="banreason", description="Show the private reason for a ban (owners only)")
-@app_commands.describe(user="Banned user")
-@app_commands.default_permissions(ban_members=True)
-@app_commands.guild_only()
-async def banreason_cmd(interaction: discord.Interaction, user: discord.User):
-    if interaction.user.id not in OWNER_IDS:
-        return await interaction.response.send_message("You can't use this command.", ephemeral=True)
-    entry = load_reasons().get(str(user.id))
-    if not entry:
-        text = "No reason recorded."
-    else:
-        text = f"**Reason:** {entry['reason'] or '(none)'}\n**By:** <@{entry['by']}> · {entry['at']}"
-    await interaction.response.send_message(
-        text, ephemeral=True, allowed_mentions=discord.AllowedMentions.none()
-    )
 
 
 # ---------------------------------------------------------------- lifecycle
